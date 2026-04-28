@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>Boutique Hotel</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 40px;
+      z-index: 1000;
+    }
+
+    nav h1 {
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav li {
+      margin-left: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    nav li:hover {
+      color: #d4af37;
+    }
+
+    /* Page */
+    .page {
+      padding-top: 80px;
+      min-height: 100vh;
+      animation: fade 0.5s ease;
+    }
+
+    @keyframes fade {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    /* Hero */
+    .hero {
+      height: 80vh;
+      background: url("https://source.unsplash.com/1600x900/?luxury-hotel") center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 48px;
+      background: rgba(0,0,0,0.4);
+      padding: 20px;
+    }
+
+    .btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: gold;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #c9a227;
+    }
+
+    /* Cards */
+    .grid {
+      display: flex;
+      gap: 20px;
+      padding: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      width: 300px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    /* Contact */
+    .contact {
+      padding: 40px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+    }
+
+    /* RWD */
+    @media(max-width:768px){
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      nav ul {
+        margin-top: 10px;
+      }
+
+      .hero h2 {
+        font-size: 28px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div id="app">
+
+  <!-- Navbar -->
+  <nav>
+    <h1>BOUTIQUE HOTEL</h1>
+    <ul>
+      <li @click="currentPage='home'">首頁</li>
+      <li @click="currentPage='rooms'">房型</li>
+      <li @click="currentPage='facilities'">設施</li>
+      <li @click="currentPage='contact'">聯絡</li>
+    </ul>
+  </nav>
+
+  <!-- Pages -->
+
+  <!-- Home -->
+  <div v-if="currentPage==='home'" class="page">
+    <div class="hero">
+      <div>
+        <h2>奢華與舒適的完美結合</h2>
+        <button class="btn" @click="currentPage='rooms'">立即預訂</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rooms -->
+  <div v-else-if="currentPage==='rooms'" class="page">
+    <div class="grid">
+
+      <div class="card">
+        <img src="https://source.unsplash.com/400x300/?hotel-room">
+        <div class="card-content">
+          <h3>標準客房</h3>
+          <p>NT$3,000 / 晚</p>
+          <p>舒適簡約，適合商務與短期入住。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://source.unsplash.com/400x300/?sea-view-hotel">
+        <div class="card-content">
+          <h3>豪華海景房</h3>
+          <p>NT$6,500 / 晚</p>
+          <p>無敵海景，浪漫與奢華兼具。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://source.unsplash.com/400x300/?luxury-suite">
+        <div class="card-content">
+          <h3>總統套房</h3>
+          <p>NT$12,000 / 晚</p>
+          <p>頂級享受，專屬尊榮體驗。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Facilities -->
+  <div v-else-if="currentPage==='facilities'" class="page">
+    <div class="grid">
+
+      <div class="card">
+        <img src="https://source.unsplash.com/400x300/?infinity-pool">
+        <div class="card-content">
+          <h3>無邊際泳池</h3>
+          <p>俯瞰城市美景，享受放鬆時光。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://source.unsplash.com/400x300/?fine-dining">
+        <div class="card-content">
+          <h3>米其林餐廳</h3>
+          <p>頂級主廚精心料理。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://source.unsplash.com/400x300/?spa">
+        <div class="card-content">
+          <h3>SPA 中心</h3>
+          <p>放鬆身心的極致享受。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div v-else class="page">
+    <div class="contact">
+      <h2>聯絡我們</h2>
+      <p>地址：台南市精品路100號</p>
+      <p>電話：06-123-4567</p>
+      <p>Email：info@hotel.com</p>
+
+      <h3>留言表單</h3>
+      <input type="text" placeholder="姓名">
+      <input type="email" placeholder="Email">
+      <textarea placeholder="留言內容"></textarea>
+      <button class="btn">送出</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const { createApp } = Vue;
+
+createApp({
+  data() {
+    return {
+      currentPage: 'home'
+    }
+  }
+}).mount('#app');
+</script>
+
+</body>
+</html>
